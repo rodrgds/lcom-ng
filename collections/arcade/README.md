@@ -64,6 +64,13 @@ devenv shell -- python3 scripts/package_arcade_web.py
 devenv shell -- bunx wrangler deploy --config collections/arcade/wrangler.jsonc
 ```
 
+`_headers` owns the static response policy; `worker.js` applies the same security
+headers to generated share pages, Android downloads and compressed game payloads.
+HSTS lasts one year on this host only. Keep the immutable cache rule and existing
+gzip, range and CORS behavior when changing headers. A header-only deployment may
+reuse `build/arcade-publish` after confirming its assets still match production;
+copy the source `_headers` into that directory without repackaging games or APKs.
+
 The packaging step copies the export into `build/arcade-publish`, losslessly
 compresses Wasm modules and game data, and generates smaller WebP previews (up to 640 × 480)
 and responsive icons (128, 256 and, for featured candidates, 512 pixels wide).

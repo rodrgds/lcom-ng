@@ -149,7 +149,7 @@ def write_game_metadata(output, settings, arguments, working_directory):
 def write_player(output, settings):
     """Package and version the shared host independently of the game binary."""
     output = Path(output)
-    names = ['player.js', 'player.css', 'loading.js', 'driving.js']
+    names = ['player.js', 'player.css', 'loading.js', 'driving.js', '_headers']
     for name in names: shutil.copy2(WEB / name, output / name)
     player = (output / 'player.js').read_text()
     for name in ('loading.js', 'game.js', 'driving.js'):

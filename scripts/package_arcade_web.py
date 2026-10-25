@@ -181,7 +181,7 @@ def main():
     library_bytes = (json.dumps(library, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
     (output / "collection.json").write_bytes(library_bytes)
     package_shell(source, output, library_bytes)
-    (output / '_headers').write_text('/static/*\n  Cache-Control: public, max-age=31536000, immutable\n')
+    shutil.copyfile(Path(__file__).resolve().parent.parent / 'collections/arcade/_headers', output / '_headers')
     # The deployment Worker serves these bytes with manual gzip encoding. A
     # static _headers encoding rule would cause a second compression pass.
     for path in output.rglob("*"):

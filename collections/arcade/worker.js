@@ -1,5 +1,13 @@
 // Modules and data are stored gzip-compressed to fit the host's asset limit. Mark their
 // bytes as already encoded so Workers does not compress them a second time.
+function securityHeaders(init) {
+  const headers = new Headers(init);
+  headers.set('Strict-Transport-Security', 'max-age=31536000');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  return headers;
+}
+
 const SHARE_PATH = '/share/';
 const SHARE_SLUG = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
@@ -46,10 +54,10 @@ export default {
     const pathname = new URL(request.url).pathname;
     if (pathname.startsWith('/android/')) {
       const key = pathname.slice('/android/'.length);
-      if (!key || key.includes('..')) return new Response('Not found', {status: 404});
+      if (!key || key.includes('..')) return new Response('Not found', {status: 404, headers: securityHeaders()});
       const object = await env.ANDROID.get(key);
-      if (!object) return new Response('Not found', {status: 404});
-      const headers = new Headers();
+      if (!object) return new Response('Not found', {status: 404, headers: securityHeaders()});
+      const headers = securityHeaders();
       object.writeHttpMetadata(headers);
       headers.set('ETag', object.httpEtag);
       const cacheControl = key === 'catalog.json' ? 'public, max-age=60'
@@ -61,14 +69,14 @@ export default {
     }
     if (pathname.startsWith(SHARE_PATH)) {
       const slug = pathname.slice(SHARE_PATH.length).replace(/\/+$/, '');
-      if (!SHARE_SLUG.test(slug)) return new Response('Not found', {status: 404});
+      if (!SHARE_SLUG.test(slug)) return new Response('Not found', {status: 404, headers: securityHeaders()});
       const shell = await env.ASSETS.fetch(new Request(new URL('/', request.url)));
       if (!shell.ok) return shell;
       // The shared address is one level below the launcher, so its relative
       // game, catalog and asset URLs keep resolving from the site root.
       const html = (await shareShell(env, slug, await shell.text(), request.url))
         .replace(/<head>/i, '<head><base href="/">');
-      const headers = new Headers(shell.headers);
+      const headers = securityHeaders(shell.headers);
       headers.set('Content-Type', 'text/html; charset=utf-8');
       // Short enough to pick up a corrected slug or catalog edit promptly.
       headers.set('Cache-Control', 'public, max-age=60');
@@ -90,7 +98,7 @@ export default {
     });
     const gzip = (encodings.find(value => value.encoding === 'gzip') ??
       encodings.find(value => value.encoding === '*'))?.quality > 0;
-    const headers = new Headers(response.headers);
+    const headers = securityHeaders(response.headers);
     headers.set('Content-Type', contentType);
     headers.set('Vary', 'Accept-Encoding');
     headers.set('Cache-Control', 'public, max-age=0, must-revalidate, no-transform');
