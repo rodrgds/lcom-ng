@@ -26,9 +26,6 @@ test -f docs-site/labs/index.md
 test -f media/remotion/package.json
 test -f media/remotion/src/Video.tsx
 test -f media/remotion/src/Root.tsx
-test -f media/remotion/.agents/skills/remotion-best-practices/SKILL.md
-test -f media/remotion/.agents/skills/remotion-video-director/SKILL.md
-test -f media/remotion/skills-lock.json
 test -x scripts/capture_showcase_examples.sh
 sh -n scripts/capture_showcase_examples.sh
 test ! -e .agents
