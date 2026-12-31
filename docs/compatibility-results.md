@@ -83,6 +83,6 @@ The compatibility SDK preserves source contracts and the tested device/game flow
 
 This is a gameplay smoke trial, not a full completion of every game or an emulation of all Minix services. Every level, save/load scenario, multiplayer protocol and external serial device remains outside the completed checks. Live student input was inspected for the two supplied games; the six public projects have deterministic frame and input checks. Linux and Windows release workflows were updated, but were not executed locally.
 
-The [compatibility guide](../docs-site/developers/from-minix.md) records exact supported interfaces and remaining limits, including unsupported Minix services and original LCF student-function wrapper tracing. Built-in XPM command arguments and VGA DAC programming were added in the expanded trial. The [decision trail](compatibility-decisions.tsv) records why the changes were made.
+The [compatibility guide](../docs-site/developers/from-minix.md) records exact supported interfaces and remaining limits, including unsupported Minix services and original LCF student-function wrapper tracing. Built-in XPM command arguments and VGA DAC programming were added in the expanded trial.
 
 Changes remain local and uncommitted. Existing unrelated work was preserved. No release or deployment was performed.

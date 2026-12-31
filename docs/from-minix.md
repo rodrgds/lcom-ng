@@ -25,8 +25,7 @@ and compiled archives must be rebuilt for the host.
 The [compatibility quick start](../docs-site/students/compatibility.md) and
 [full reference](../docs-site/developers/from-minix.md) cover labs, games, libraries,
 asset roots and device limits. The [trial workflow](compatibility-workflow.md)
-records acceptance checks and the [decision trail](compatibility-decisions.tsv)
-records changes and evidence.
+records acceptance checks.
 
 Use the native `lcom_init` and `lcom_event_wait` API for new projects. Use the
 compatibility SDK for existing Minix course code.

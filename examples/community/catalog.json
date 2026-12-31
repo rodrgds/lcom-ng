@@ -147,8 +147,7 @@
         "representativeBrowserGameplayPassed": 65,
         "newNativeGameplayPassed": 12,
         "sourceLimitedGames": [],
-        "scope": "Representative browser touch gameplay for all 65; actual native checkpoints for all 12 additions plus repaired Minhoca/PettyCats. No completed campaigns, every mode or physical-phone performance claim. UART peer modes and FEUP Hero external music helper remain unverified.",
-        "report": "docs/arcade-expansion-review.md"
+        "scope": "Representative browser touch gameplay for all 65; actual native checkpoints for all 12 additions plus repaired Minhoca/PettyCats. No completed campaigns, every mode or physical-phone performance claim. UART peer modes and FEUP Hero external music helper remain unverified."
       },
       "previousReview": {
         "date": "2026-10-15",
@@ -291,7 +290,6 @@
             "build/mobile-ux2/web-final/results.json",
             "build/mobile-ux2/web-live/results.json"
           ],
-          "report": "docs/mobile-gameplay-review.md",
           "representativeGameplaySurface": "browser",
           "currentNativeInputSessions": [
             "Classic Chess",
@@ -312,7 +310,6 @@
       "startingCollectionGames": 66,
       "newGames": 240,
       "scope": "All viable distinct public projects found, without a numeric stopping cap.",
-      "discoveryDecisions": "docs/arcade-public-import-decisions.json",
       "issue": "https://github.com/rodrgds/lcom-ng/issues/16",
       "publication": "306 entries deployed at https://arcade.rgo.pt. User stopped further discovery and imports; this does not claim all public repositories were exhausted."
     },
@@ -342,7 +339,6 @@
     },
     "knownExistingSourceMirrors": {
       "pairs": 2,
-      "evidence": "docs/arcade-existing-source-mirrors.json",
       "note": "Collection entry counts include two verified baseline mirrors."
     },
     "currentWebReview": {

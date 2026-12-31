@@ -21,7 +21,6 @@ The course cross-check is `~/dev/resumos/src/content/lessons/lc/`, particularly
 the interrupt, timer, keyboard, mouse, RTC, video, and serial lessons. It explains
 device contracts; current assessment rules remain the instructor's responsibility.
 
-The decision trail is [compatibility-decisions.tsv](compatibility-decisions.tsv).
 Downloaded source and generated evidence belong under ignored `build/`.
 
 ## Expanded student trial
